@@ -1,5 +1,4 @@
 from abc import ABC
-from typing import Type
 
 from .registry import registry
 
@@ -18,7 +17,7 @@ class BaseFrequency(ABC):
         return self.name
 
 
-def register(cls: Type[BaseFrequency]) -> Type[BaseFrequency]:
+def register(cls: type[BaseFrequency]) -> type[BaseFrequency]:
     """
     Decorator that registers a NotificationFrequency subclass.
 

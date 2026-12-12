@@ -65,6 +65,7 @@ package = true
 [tool.ruff]
 line-length = 120
 lint.extend-select = ["I", "N"]
+lint.ignore = ["RUF012", "BLE001"]
 
 [tool.mypy]
 disable_error_code = ["import-untyped"]

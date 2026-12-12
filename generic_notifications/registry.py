@@ -26,11 +26,8 @@ class NotificationRegistry:
         if class_id in self._registered_class_ids and not force:
             return  # Already registered this class
 
-        try:
-            if not issubclass(cls, base_class):
-                raise ValueError(f"Must register a {class_type_name} subclass")
-        except TypeError:
-            raise ValueError(f"Must register a {class_type_name} subclass")
+        if not (isinstance(cls, type) and issubclass(cls, base_class)):
+            raise TypeError(f"Must register a {class_type_name} subclass")
 
         if not hasattr(cls, "key") or not cls.key:
             raise ValueError(f"{class_type_name} class must have a key attribute")

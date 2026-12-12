@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, Any, Iterable
+from collections.abc import Iterable
+from typing import TYPE_CHECKING, Any
 
 from django.db import transaction
 
@@ -108,7 +109,7 @@ def send_notification(
 
 def send_notifications(
     recipients: Iterable[Any],
-    notification_type: "type[NotificationType]",
+    notification_type: type[NotificationType],
     actor: Any | None = None,
     target: Any | None = None,
     subject: str = "",

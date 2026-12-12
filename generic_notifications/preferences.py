@@ -1,4 +1,4 @@
-from typing import Any, Dict, List
+from typing import Any
 
 from django.contrib.auth.models import AbstractUser
 
@@ -6,7 +6,7 @@ from .models import NotificationFrequencyPreference, NotificationTypeChannelPref
 from .registry import registry
 
 
-def get_notification_preferences(user: "AbstractUser") -> List[Dict[str, Any]]:
+def get_notification_preferences(user: "AbstractUser") -> list[dict[str, Any]]:
     """
     Get notification preferences data for a user.
 
@@ -36,7 +36,7 @@ def get_notification_preferences(user: "AbstractUser") -> List[Dict[str, Any]]:
     settings_data = []
     for notification_type in notification_types.values():
         type_key = notification_type.key
-        type_data: Dict[str, Any] = {
+        type_data: dict[str, Any] = {
             "notification_type": notification_type,
             "channels": {},
             "notification_frequency": notification_frequencies.get(type_key, notification_type.default_frequency.key),
@@ -74,7 +74,7 @@ def get_notification_preferences(user: "AbstractUser") -> List[Dict[str, Any]]:
     return settings_data
 
 
-def save_notification_preferences(user: "AbstractUser", form_data: Dict[str, Any]) -> None:
+def save_notification_preferences(user: "AbstractUser", form_data: dict[str, Any]) -> None:
     """
     Save notification preferences from form data.
 

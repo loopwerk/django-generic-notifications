@@ -81,7 +81,7 @@ class BaseChannel(ABC):
         """
         raise NotImplementedError(f"{self.__class__.__name__} does not support realtime sending")
 
-    def send_digest(self, notifications: "QuerySet[Notification]", frequency: type[BaseFrequency]) -> None:
+    def send_digest(self, notifications: QuerySet[Notification], frequency: type[BaseFrequency]) -> None:
         """
         Send a digest with specific notifications.
         Override in subclasses that support digest delivery.
@@ -129,7 +129,6 @@ class WebsiteChannel(BaseChannel):
         """
         Website notifications are just stored in DB - no additional processing needed.
         """
-        pass
 
 
 @register
@@ -227,7 +226,7 @@ class EmailChannel(BaseChannel):
             logger = logging.getLogger(__name__)
             logger.error(f"Failed to send email for notification {notification.id}: {e}")
 
-    def send_digest(self, notifications: "QuerySet[Notification]", frequency: type[BaseFrequency]):
+    def send_digest(self, notifications: QuerySet[Notification], frequency: type[BaseFrequency]):
         """
         Send a digest email with specific notifications.
         This method is used by the management command.

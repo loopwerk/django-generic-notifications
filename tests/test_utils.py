@@ -2,6 +2,7 @@ from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core import mail
+from django.db import DatabaseError
 from django.test import TestCase, override_settings
 
 from generic_notifications import send_notification, send_notifications
@@ -762,9 +763,9 @@ class NotificationGroupingTest(TestCase):
     @patch("generic_notifications.types.NotificationType.should_save")
     def test_transaction_atomicity(self, mock_should_save):
         # Simulate should_save raising an exception
-        mock_should_save.side_effect = Exception("Database error")
+        mock_should_save.side_effect = DatabaseError("Database error")
 
-        with self.assertRaises(Exception):
+        with self.assertRaises(DatabaseError):
             send_notification(
                 recipient=self.user,
                 notification_type=TestNotificationType,

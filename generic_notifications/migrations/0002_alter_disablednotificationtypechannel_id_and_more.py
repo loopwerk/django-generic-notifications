@@ -15,7 +15,7 @@ def migrate_channels_to_notificationchannel(apps, schema_editor):
 
         # Create NotificationChannel entries for each channel
         for channel in channels_data:
-            delivery, created = NotificationChannel.objects.get_or_create(
+            delivery, _ = NotificationChannel.objects.get_or_create(
                 notification=notification,
                 channel=channel,
             )

@@ -119,7 +119,7 @@ class NotificationRegistryTest(TestCase):
         self.assertEqual(len(self.registry.get_all_types()), 1)
 
     def test_register_invalid_notification_type(self):
-        with self.assertRaises(ValueError) as cm:
+        with self.assertRaises(TypeError) as cm:
             self.registry.register_type("not_a_type_object")  # type: ignore[arg-type]
 
         self.assertIn("Must register a NotificationType subclass", str(cm.exception))
@@ -141,7 +141,7 @@ class NotificationRegistryTest(TestCase):
         self.assertEqual(len(self.registry.get_all_channels()), 1)
 
     def test_register_invalid_channel(self):
-        with self.assertRaises(ValueError) as cm:
+        with self.assertRaises(TypeError) as cm:
             self.registry.register_channel("not_a_channel_object")  # type: ignore[arg-type]
 
         self.assertIn("Must register a BaseChannel subclass", str(cm.exception))
@@ -156,7 +156,7 @@ class NotificationRegistryTest(TestCase):
         self.assertEqual(len(self.registry.get_all_frequencies()), 1)
 
     def test_register_invalid_frequency(self):
-        with self.assertRaises(ValueError) as cm:
+        with self.assertRaises(TypeError) as cm:
             self.registry.register_frequency("not_a_frequency_object")  # type: ignore[arg-type]
 
         self.assertIn("Must register a BaseFrequency subclass", str(cm.exception))
