@@ -80,6 +80,7 @@ NOTIFICATION_BASE_URL = "www.example.com"
 # myapp/notifications.py
 from generic_notifications.types import NotificationType, register
 
+
 @register
 class CommentNotification(NotificationType):
     key = "comment"

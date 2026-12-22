@@ -14,10 +14,7 @@ This project doesn't come with a UI (view + template) for managing user preferen
 The library does provide helper functions to simplify building preference management UIs:
 
 ```python
-from generic_notifications.preferences import (
-    get_notification_preferences,
-    save_notification_preferences
-)
+from generic_notifications.preferences import get_notification_preferences, save_notification_preferences
 
 # Get preferences for display in a form
 # Returns a list of dicts with notification types, channels, and current settings

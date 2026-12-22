@@ -5,6 +5,7 @@ Create custom delivery channels:
 ```python
 from generic_notifications.channels import BaseChannel, register
 
+
 @register
 class SMSChannel(BaseChannel):
     key = "sms"
@@ -19,7 +20,7 @@ class SMSChannel(BaseChannel):
         # Send SMS using your preferred service
         send_sms(
             to=notification.recipient.phone_number,
-            message=notification.get_text()
+            message=notification.get_text(),
         )
 ```
 
@@ -30,6 +31,7 @@ Make certain channels mandatory for critical notifications:
 ```python
 from generic_notifications.types import NotificationType
 from generic_notifications.channels import EmailChannel
+
 
 @register
 class SecurityAlert(NotificationType):
@@ -46,6 +48,7 @@ Prevent certain channels from being used for specific notification types:
 ```python
 from generic_notifications.types import NotificationType
 from generic_notifications.channels import SMSChannel
+
 
 @register
 class CommentReceivedNotification(NotificationType):
@@ -105,6 +108,7 @@ Add custom email frequencies:
 
 ```python
 from generic_notifications.frequencies import BaseFrequency, register
+
 
 @register
 class WeeklyFrequency(BaseFrequency):

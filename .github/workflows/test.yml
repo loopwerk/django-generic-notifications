@@ -28,6 +28,9 @@ jobs:
       - name: Run linting
         run: uv run ruff check .
 
+      - name: Check formatting
+        run: uv run ruff format --check .
+
   test:
     runs-on: ubuntu-latest
     strategy:

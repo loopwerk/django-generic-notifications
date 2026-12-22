@@ -9,6 +9,7 @@ Store translated parameters for each language in the `metadata` field and use Dj
 ```python
 from django.utils.translation import gettext as _, get_language
 
+
 @register
 class CommentNotificationType(NotificationType):
     key = "comment"
@@ -22,9 +23,11 @@ class CommentNotificationType(NotificationType):
 
         return _("%(commenter_name)s commented on %(page_title)s") % lang_params
 
+
 # When creating the notification
 from django.conf import settings
 from django.utils.translation import activate, get_language
+
 
 def create_multilingual_notification(recipient, commenter, page):
     current_lang = get_language()
@@ -45,7 +48,7 @@ def create_multilingual_notification(recipient, commenter, page):
         notification_type=CommentNotificationType,
         actor=commenter,
         target=page,
-        metadata=multilingual_metadata
+        metadata=multilingual_metadata,
     )
 ```
 
@@ -70,16 +73,17 @@ class CommentNotificationType(NotificationType):
         if notification.target:
             return _("%(commenter)s commented on %(page_title)s") % {
                 "commenter": notification.actor.get_full_name(),
-                "page_title": notification.target.get_title()  # Assumes this returns translated title
+                "page_title": notification.target.get_title(),  # Assumes this returns translated title
             }
         return self.description
+
 
 # Usage is simple - just send the notification
 send_notification(
     recipient=page.author,
     notification_type=CommentNotificationType,
     actor=commenter,
-    target=page
+    target=page,
 )
 ```
 

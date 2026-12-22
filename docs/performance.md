@@ -60,7 +60,7 @@ send_notification(
     target=comment,
     subject=f"New comment on {article.title}",
     text=f'{commenter.full_name} commented on your article "{article.title}": "{comment.comment_text}"',
-    url=article.get_absolute_url()
+    url=article.get_absolute_url(),
 )
 ```
 
