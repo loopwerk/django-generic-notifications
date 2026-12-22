@@ -60,7 +60,7 @@ module-name = "generic_notifications"
 module-root = ""
 
 [tool.uv]
-package = true
+exclude-newer = "3 days"
 
 [tool.ruff]
 line-length = 120

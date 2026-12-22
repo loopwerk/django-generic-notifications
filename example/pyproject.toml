@@ -9,7 +9,7 @@ dependencies = [
 ]
 
 [tool.uv]
-package = false
+exclude-newer = "3 days"
 
 [tool.uv.sources]
 django-generic-notifications = { path = "../", editable = true }
