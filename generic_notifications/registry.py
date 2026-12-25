@@ -32,8 +32,24 @@ class NotificationRegistry:
         if not hasattr(cls, "key") or not cls.key:
             raise ValueError(f"{class_type_name} class must have a key attribute")
 
+        previous = registry_dict.get(cls.key)
+        if previous is not None and previous is not cls:
+            # replaced class must be registrable again later
+            self._registered_class_ids.discard(id(previous))
         registry_dict[cls.key] = cls
         self._registered_class_ids.add(class_id)
+
+    def _unregister(self, registry_dict: dict, cls: type) -> bool:
+        if registry_dict.get(cls.key) is not cls:
+            return False
+        del registry_dict[cls.key]
+        self._registered_class_ids.discard(id(cls))
+        return True
+
+    def _clear(self, registry_dict: dict) -> None:
+        for cls in registry_dict.values():
+            self._registered_class_ids.discard(id(cls))
+        registry_dict.clear()
 
     def register_type(self, notification_type_class: type[NotificationType], force: bool = False) -> None:
         """Register a notification type class"""
@@ -91,7 +107,7 @@ class NotificationRegistry:
         Returns:
             bool: True if a type was removed, False if key didn't exist
         """
-        return self._type_classes.pop(type_class.key, None) is not None
+        return self._unregister(self._type_classes, type_class)
 
     def unregister_channel(self, channel_class: type[BaseChannel]) -> bool:
         """
@@ -103,7 +119,7 @@ class NotificationRegistry:
         Returns:
             bool: True if a channel was removed, False if key didn't exist
         """
-        return self._channel_classes.pop(channel_class.key, None) is not None
+        return self._unregister(self._channel_classes, channel_class)
 
     def unregister_frequency(self, frequency_class: type[BaseFrequency]) -> bool:
         """
@@ -115,19 +131,19 @@ class NotificationRegistry:
         Returns:
             bool: True if a frequency was removed, False if key didn't exist
         """
-        return self._frequency_classes.pop(frequency_class.key, None) is not None
+        return self._unregister(self._frequency_classes, frequency_class)
 
     def clear_types(self) -> None:
         """Remove all registered notification types."""
-        self._type_classes.clear()
+        self._clear(self._type_classes)
 
     def clear_channels(self) -> None:
         """Remove all registered channels."""
-        self._channel_classes.clear()
+        self._clear(self._channel_classes)
 
     def clear_frequencies(self) -> None:
         """Remove all registered frequencies."""
-        self._frequency_classes.clear()
+        self._clear(self._frequency_classes)
 
 
 # Global registry instance
