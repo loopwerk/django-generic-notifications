@@ -128,7 +128,7 @@ class NotificationFrequencyPreferenceModelTest(TestCase):
         # Register test data
         registry.register_type(TestNotificationType)
         # Re-register DailyFrequency in case it was cleared by other tests
-        registry.register_frequency(DailyFrequency, force=True)
+        registry.register_frequency(DailyFrequency)
 
     def test_unique_together_constraint(self):
         """Test that users can only have one frequency preference per notification type"""

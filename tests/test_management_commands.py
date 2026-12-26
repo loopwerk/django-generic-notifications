@@ -49,8 +49,8 @@ class SendDigestEmailsCommandTest(TestCase):
         registry.register_type(OtherNotificationType)
 
         # Re-register frequencies in case they were cleared by other tests
-        registry.register_frequency(RealtimeFrequency, force=True)
-        registry.register_frequency(DailyFrequency, force=True)
+        registry.register_frequency(RealtimeFrequency)
+        registry.register_frequency(DailyFrequency)
         registry.register_frequency(WeeklyFrequency)
 
     def tearDown(self):

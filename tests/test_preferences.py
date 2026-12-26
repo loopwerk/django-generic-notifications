@@ -38,8 +38,8 @@ class GetNotificationPreferencesTest(TestCase):
         cls.user = User.objects.create_user(username="testuser", email="test@example.com", password="testpass")
 
         # Register custom notification types
-        registry.register_type(TestNotificationType, force=True)
-        registry.register_type(RequiredChannelNotificationType, force=True)
+        registry.register_type(TestNotificationType)
+        registry.register_type(RequiredChannelNotificationType)
 
     def test_opt_out_model_all_channels_enabled_by_default(self):
         """Test the opt-out model: all channels are enabled by default."""
@@ -100,8 +100,8 @@ class SaveNotificationPreferencesTest(TestCase):
         cls.other_user = User.objects.create_user(username="otheruser", email="other@example.com", password="testpass")
 
         # Register custom notification types
-        registry.register_type(TestNotificationType, force=True)
-        registry.register_type(RequiredChannelNotificationType, force=True)
+        registry.register_type(TestNotificationType)
+        registry.register_type(RequiredChannelNotificationType)
 
     def test_complete_form_save_workflow(self):
         """Test the complete form save workflow with channels and frequencies."""

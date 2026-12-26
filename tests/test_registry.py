@@ -391,3 +391,10 @@ class NotificationRegistryTest(TestCase):
         self.assertIsNotNone(registry1.get_type("test_key"))
         with self.assertRaises(KeyError):
             registry2.get_type("test_key")
+
+    def test_register_again_after_clear(self):
+        self.registry.register_type(TestNotificationType)
+        self.registry.clear_types()
+        self.registry.register_type(TestNotificationType)
+
+        self.assertEqual(self.registry.get_type(TestNotificationType.key), TestNotificationType)

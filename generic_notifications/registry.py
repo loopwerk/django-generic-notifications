@@ -18,14 +18,9 @@ class NotificationRegistry:
         self._type_classes: dict[str, type[NotificationType]] = {}
         self._channel_classes: dict[str, type[BaseChannel]] = {}
         self._frequency_classes: dict[str, type[BaseFrequency]] = {}
-        self._registered_class_ids: set[int] = set()
 
-    def _register(self, cls, base_class, registry_dict: dict, class_type_name: str, force: bool = False) -> None:
+    def _register(self, cls, base_class, registry_dict: dict, class_type_name: str) -> None:
         """Generic registration method for all registry types"""
-        class_id = id(cls)
-        if class_id in self._registered_class_ids and not force:
-            return  # Already registered this class
-
         if not (isinstance(cls, type) and issubclass(cls, base_class)):
             raise TypeError(f"Must register a {class_type_name} subclass")
 
@@ -33,25 +28,24 @@ class NotificationRegistry:
             raise ValueError(f"{class_type_name} class must have a key attribute")
 
         registry_dict[cls.key] = cls
-        self._registered_class_ids.add(class_id)
 
     def register_type(self, notification_type_class: type[NotificationType], force: bool = False) -> None:
         """Register a notification type class"""
         from .types import NotificationType
 
-        self._register(notification_type_class, NotificationType, self._type_classes, "NotificationType", force)
+        self._register(notification_type_class, NotificationType, self._type_classes, "NotificationType")
 
     def register_channel(self, channel_class: type[BaseChannel], force: bool = False) -> None:
         """Register a notification channel class"""
         from .channels import BaseChannel
 
-        self._register(channel_class, BaseChannel, self._channel_classes, "BaseChannel", force)
+        self._register(channel_class, BaseChannel, self._channel_classes, "BaseChannel")
 
     def register_frequency(self, frequency_class: type[BaseFrequency], force: bool = False) -> None:
         """Register a frequency option class"""
         from .frequencies import BaseFrequency
 
-        self._register(frequency_class, BaseFrequency, self._frequency_classes, "BaseFrequency", force)
+        self._register(frequency_class, BaseFrequency, self._frequency_classes, "BaseFrequency")
 
     def get_type(self, key: str) -> type[NotificationType]:
         """Get a registered notification type class by key"""

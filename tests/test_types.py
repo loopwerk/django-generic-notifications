@@ -100,7 +100,7 @@ class NotificationTypeTest(TestCase):
         self.assertEqual(freq.frequency, DailyFrequency.key)
 
         # Update to a different frequency
-        registry.register_frequency(RealtimeFrequency, force=True)
+        registry.register_frequency(RealtimeFrequency)
         TestNotificationType.set_frequency(self.user, RealtimeFrequency)
 
         # Verify it was updated
@@ -134,7 +134,7 @@ class NotificationTypeTest(TestCase):
 
     def test_get_frequency_with_custom_default(self):
         # Create a notification type with a different default
-        registry.register_frequency(RealtimeFrequency, force=True)
+        registry.register_frequency(RealtimeFrequency)
 
         class RealtimeNotificationType(NotificationType):
             key = "realtime_type"
